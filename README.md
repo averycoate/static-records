@@ -1,4 +1,4 @@
-**Confidential.** Shared for hiring evaluation. It may be passed along to others involved in the hiring process, but please don't copy, reuse or publish the code.
+**Portfolio project.** You're welcome to look around and run it, but please don't copy or reuse the code.
 
 # Static Records
 
