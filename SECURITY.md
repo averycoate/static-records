@@ -1,6 +1,5 @@
 # Security
 
-Found a problem? Email **hello@staticrecords.test** with what you found and how to reproduce it.
-Please don't open a public issue for it. You'll get a reply within a week.
+Found a security problem? Please report it privately through the **Security** tab → **Report a vulnerability** instead of opening a public issue. Include what you found and how to reproduce it.
 
-What the site already does is listed under "Security" in the README.
+The security features the site already has are listed under "What's in it" in the README.
