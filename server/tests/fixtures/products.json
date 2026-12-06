@@ -1,0 +1,95 @@
+[
+  {
+    "id": "logo-tee-black",
+    "name": "Logo Tee (Black)",
+    "type": "tee",
+    "price": 30,
+    "color": "black",
+    "sizes": ["S", "M", "L", "XL", "2XL"],
+    "description": "Heavy black tee, logo on the chest.",
+    "images": []
+  },
+  {
+    "id": "logo-tee-white",
+    "name": "Logo Tee (White)",
+    "type": "tee",
+    "price": 30,
+    "color": "white",
+    "sizes": ["S", "M", "L", "XL", "2XL"],
+    "description": "Same tee in white.",
+    "images": []
+  },
+  {
+    "id": "logo-hoodie",
+    "name": "Logo Hoodie",
+    "type": "hoodie",
+    "price": 55,
+    "color": "black",
+    "sizes": ["S", "M", "L", "XL", "2XL"],
+    "description": "Black pullover hoodie. Not too thick, not too thin.",
+    "images": []
+  },
+  {
+    "id": "dial-cap",
+    "name": "Dial Cap",
+    "type": "cap",
+    "price": 25,
+    "color": "navy",
+    "sizes": [],
+    "description": "Navy cap with the radio dial stitched on.",
+    "images": []
+  },
+  {
+    "id": "radio-poster",
+    "name": "Radio Poster",
+    "type": "poster",
+    "price": 20,
+    "color": "blue",
+    "sizes": [],
+    "description": "18x24 matte print of the radio.",
+    "images": []
+  },
+  {
+    "id": "vinyl-lp",
+    "name": "#####: Vinyl LP",
+    "type": "vinyl",
+    "price": 28,
+    "color": "black",
+    "sizes": [],
+    "description": "12 inch black vinyl. 6 tracks.",
+    "images": []
+  },
+  {
+    "id": "vinyl-lp-blue",
+    "name": "#####: Blue Vinyl (Limited)",
+    "type": "vinyl",
+    "price": 35,
+    "color": "blue",
+    "sizes": [],
+    "stock": 25,
+    "limited": true,
+    "description": "See-through blue, hand numbered. Only 250.",
+    "images": []
+  },
+  {
+    "id": "cd",
+    "name": "#####: CD",
+    "type": "cd",
+    "price": 12,
+    "color": "black",
+    "sizes": [],
+    "description": "CD in a card sleeve.",
+    "images": []
+  },
+  {
+    "id": "beanie",
+    "name": "##### Beanie",
+    "type": "beanie",
+    "price": 22,
+    "color": "navy",
+    "sizes": [],
+    "comingSoon": true,
+    "description": "Navy beanie with a logo patch. Keeps your head warm.",
+    "images": []
+  }
+]

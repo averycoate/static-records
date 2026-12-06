@@ -1,0 +1,18 @@
+node_modules
+dist
+.env
+.env.txt
+**/.env
+**/.env.txt
+**/prisma/*.db
+**/prisma/*.db-journal
+
+# uploaded songs and images
+server/uploads/
+
+# local backups (npm run backup)
+server/backups/
+
+# browser test output
+playwright-report/
+test-results/

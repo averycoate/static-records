@@ -1,0 +1,123 @@
+// after editing: npm run db:push
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./app.db"
+}
+
+model Product {
+  id          String   @id            // slug
+  name        String
+  type        String                  // tee | hoodie | beanie | poster | vinyl | cd
+  price       Int                     // in cents
+  color       String   @default("black")
+  sizes       String   @default("")   // "S,M,L", empty = one size
+  description String   @default("")
+  stock       Int?                    // null = unlimited
+  limited     Boolean  @default(false)
+  active      Boolean  @default(true)
+  comingSoon  Boolean  @default(false)
+  images      String   @default("[]") // JSON array of URLs
+  image       String?                 // pre-gallery photo, folded into images
+  tryOnImage  String?
+  printfulTemplateId Int?
+  printfulProductId  Int?             // catalog blank, 438 = Gildan 5000
+  printfulColor      String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model Track {
+  id          String   @id
+  title       String
+  artist      String   @default("Static Records")
+  duration    String   @default("")
+  bpm         Int?
+  snippet      String
+  snippetStart Int      @default(0)   // seconds
+  original     String?                // full song, never served
+  coverImage   String?
+  year        Int
+  album       Release? @relation(fields: [releaseId], references: [id], onDelete: SetNull)
+  releaseId   String?
+  trackNumber Int      @default(1)
+  spotify     String   @default("#")
+  apple       String   @default("#")
+  soundcloud  String   @default("#")
+  lyrics      String   @default("")
+  credits     String   @default("")
+  plays       Int      @default(0)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model Release {
+  id          String   @id
+  title       String
+  type        String   @default("Single") // Single | EP | Album
+  releaseDate DateTime
+  coverImage  String?
+  spotify     String   @default("#")
+  apple       String   @default("#")
+  soundcloud  String   @default("#")
+  tracks      Track[]
+  createdAt   DateTime @default(now())
+}
+
+model Subscriber {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id              String   @id         // order number
+  stripeSessionId String?  @unique
+  status          String               // demo | paid
+  name            String?
+  email           String?
+  items           String               // JSON
+  total           Int                  // in cents
+  printfulOrderId String?
+  fulfilment      String?              // Printful status or error
+  createdAt       DateTime @default(now())
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  passwordHash String
+  failedLogins Int       @default(0)
+  lockedUntil  DateTime?
+  totpSecret   String?
+  totpEnabled  Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  sessions     Session[]
+}
+
+model Session {
+  token     String   @id
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  lastSeen  DateTime @default(now())
+  createdAt DateTime @default(now())
+}
+
+model SecurityEvent {
+  id        Int      @id @default(autoincrement())
+  type      String
+  email     String?
+  ip        String?
+  detail    String?
+  createdAt DateTime @default(now())
+}
+
+model Setting {
+  key   String @id
+  value String
+}

@@ -1,0 +1,16 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    host: true,
+    proxy: {
+      // keep the browser's Host header or sameOriginOnly() rejects every POST
+      '/api': { target: 'http://localhost:3001', changeOrigin: false },
+      '/audio': { target: 'http://localhost:3001', changeOrigin: false },
+      '/starter': { target: 'http://localhost:3001', changeOrigin: false },
+      '/uploads': { target: 'http://localhost:3001', changeOrigin: false },
+    },
+  },
+});
