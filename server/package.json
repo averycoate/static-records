@@ -16,7 +16,7 @@
     "export-catalog": "node scripts/export-catalog.js"
   },
   "dependencies": {
-    "@prisma/client": "^6.19.3",
+    "@prisma/client": "^7.10.1",
     "bcryptjs": "^2.4.3",
     "compression": "^1.8.2",
     "express": "^4.21.2",
